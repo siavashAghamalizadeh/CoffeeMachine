@@ -40,7 +40,6 @@ MENU = {
             "coffee": 18,
             "water": 30,
             "milk": 150,
-            "chocolate": 20,
             "milk_foam": 20
         },
         "price": 4.20
@@ -86,15 +85,16 @@ def make_coffee(drink_name , order_ingredients):
 is_on = True
 
 while is_on:
-    choice = input(" please choose your coffee : Espresso , Latte , coppuccino , "
-                   "Mocha , Americano")
+    choice = input(" please choose your coffee : Espresso , Latte , Coppuccino , "
+                   "Mocha , Americano : " )
     if choice == "off":
         is_on = False
     elif choice == "report":
         print(f" water: {resource['water']} ml")
         print(f" milk: {resource['milk']} ml")
-        print(f" milkـfoam: {resource['milkـfoam']} ml")
+        print(f" milkـfoam: {resource['milk_foam']} mg")
         print(f" coffee: {resource['coffee']} mg")
+        print(f"profit: {profit} $")
     else:
         drink = MENU[choice.title()]
         if resource_sufficient(drink["ingredients"]):
